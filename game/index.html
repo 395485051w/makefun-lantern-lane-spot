@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Lantern Lane</h1>
+      <p>Spot the Difference</p>
+    </div>
+    <div class="stat level-stat">
+      <span class="label" id="levelLabel">Level 1 of 4</span>
+      <strong id="levelName">Lantern Lane Night Market</strong>
+    </div>
+    <div class="stat counter-stat" aria-live="polite">
+      <span class="label">Remaining</span>
+      <strong><span id="remainingCount">7</span> to find</strong>
+      <span class="found-line" id="foundLine">Found 0 / 7</span>
+    </div>
+    <div class="stat">
+      <span class="label">Time</span>
+      <strong id="timeLeft">2:00</strong>
+      <div class="time-track"><div id="timeBar"></div></div>
+    </div>
+    <div class="stat">
+      <span class="label">Score</span>
+      <strong id="score">0</strong>
+      <span class="found-line" id="streakLine">Streak ×1 · Mistakes 0</span>
+    </div>
+    <nav class="controls" aria-label="Game controls">
+      <button id="hintButton" type="button">Hint <kbd>H</kbd></button>
+      <button id="pauseButton" type="button">Pause</button>
+      <button id="restartButton" type="button">Restart</button>
+    </nav>
+  </header>
+
+  <section id="board" aria-label="Two pictures to compare">
+    <figure class="panel-card">
+      <figcaption><span>Original</span><span class="panel-note">click a difference</span></figcaption>
+      <canvas id="leftCanvas" width="580" height="435" tabindex="0" aria-label="Original picture"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-card">
+      <figcaption><span>Changed</span><span class="panel-note">or click here</span></figcaption>
+      <canvas id="rightCanvas" width="580" height="435" tabindex="0" aria-label="Changed picture"></canvas>
+    </figure>
+  </section>
+
+  <footer id="statusBar">
+    <p id="message">Compare the two pictures. Click each difference on either side — a wrong click costs 5 seconds.</p>
+    <p class="keys">Keyboard: <kbd>Arrows</kbd> move lens · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <p class="overlay-kicker" id="overlayKicker">Level complete</p>
+      <h2 id="overlayTitle">Every lantern accounted for</h2>
+      <p id="overlayText"></p>
+      <div id="overlayStars" aria-label="Stars earned"></div>
+      <button id="overlayButton" type="button">Next level</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
